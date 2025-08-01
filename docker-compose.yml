@@ -1,0 +1,21 @@
+version: "3"  # docker-compose のバージョン
+
+services:  # コンテナの設定
+  nginx:  # nginxコンテナ
+    image: nginx:latest  # nginxイメージを使用
+    container_name: nginx-server  # コンテナ名
+    ports:
+      - "8081:80"  # ポートマッピング。ホスト:コンテナ
+  
+  apache:  # apacheコンテナ
+    image: httpd:latest  # apacheイメージを使用
+    container_name: apache-server  # コンテナ名
+    ports:
+      - "8082:80"  # ポートマッピング。ホスト:コンテナ
+
+  simple-go-app:  # Goアプリケーション
+    build: .  # カレントディレクトリのDockerfileを使用
+    container_name: simple-go-server  # コンテナ名
+    ports:
+      - "8080:8080"  # ポートマッピング。ホスト:コンテナ
+
